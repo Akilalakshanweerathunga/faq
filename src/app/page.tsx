@@ -1,65 +1,84 @@
-import Image from "next/image";
+import { Box, Typography, Container, Paper, Button, Stack } from '@mui/material';
+import Link from 'next/link';
+import SchoolIcon from '@mui/icons-material/School';
+import WorkIcon from '@mui/icons-material/Work';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <Box>
+      {/* Hero Section */}
+      <Box sx={{ bgcolor: '#f8fafc', py: { xs: 8, md: 12 }, borderBottom: '1px solid', borderColor: 'divider' }}>
+        <Container maxWidth="md">
+          <Typography variant="h2" sx={{ fontWeight: 900, textAlign: 'center', mb: 2, fontSize: { xs: '2.5rem', md: '3.5rem' } }}>
+            Master Your Future.
+          </Typography>
+          <Typography variant="h6" sx={{ textAlign: 'center', color: 'text.secondary', mb: 4, fontWeight: 400 }}>
+            Free access to Sri Lankan Government Gazettes, A/L & O/L Past Papers, and interactive MCQs.
+          </Typography>
+        </Container>
+      </Box>
+
+      <Container maxWidth="lg" sx={{ py: 8 }}>
+        <Box sx={{ 
+          display: 'grid', 
+          gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, 
+          gap: 4 
+        }}>
+          
+          {/* Education Card */}
+          <Paper elevation={0} sx={{ p: 4, border: '1px solid', borderColor: 'divider', borderRadius: 4 }}>
+            <Stack spacing={3}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                <Box sx={{ p: 1, bgcolor: 'primary.light', borderRadius: 2, color: 'white' }}>
+                  <SchoolIcon />
+                </Box>
+                <Typography variant="h5" sx={{ fontWeight: 700 }}>Education (Grades & Degrees)</Typography>
+              </Box>
+              
+              <Typography color="text.secondary">
+                Access structured resources for A/L Streams (Maths, Bio, Commerce), O/L subjects, and University course guides.
+              </Typography>
+              
+              <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+                {/* Fixed: Wrapped Button in Link */}
+                <Link href="/mcqs/al" passHref style={{ textDecoration: 'none' }}>
+                  <Button fullWidth variant="outlined">A/L MCQs</Button>
+                </Link>
+                <Link href="/resources/ol" passHref style={{ textDecoration: 'none' }}>
+                  <Button fullWidth variant="outlined">O/L Papers</Button>
+                </Link>
+              </Box>
+            </Stack>
+          </Paper>
+
+          {/* Jobs Card */}
+          <Paper elevation={0} sx={{ p: 4, border: '1px solid', borderColor: 'divider', borderRadius: 4 }}>
+            <Stack spacing={3}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                <Box sx={{ p: 1, bgcolor: 'secondary.main', borderRadius: 2, color: 'white' }}>
+                  <WorkIcon />
+                </Box>
+                <Typography variant="h5" sx={{ fontWeight: 700 }}>Career & Jobs</Typography>
+              </Box>
+              
+              <Typography color="text.secondary">
+                Prepare for Government exams, Banking sector entrance tests, and stay updated with the latest Gazette vacancies.
+              </Typography>
+              
+              <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+                {/* Fixed: Wrapped Button in Link */}
+                <Link href="/mcqs/banking" passHref style={{ textDecoration: 'none' }}>
+                  <Button fullWidth variant="outlined" color="secondary">Banking IQ</Button>
+                </Link>
+                <Link href="/resources/gazette" passHref style={{ textDecoration: 'none' }}>
+                  <Button fullWidth variant="outlined" color="secondary">Gazettes</Button>
+                </Link>
+              </Box>
+            </Stack>
+          </Paper>
+
+        </Box>
+      </Container>
+    </Box>
   );
 }
